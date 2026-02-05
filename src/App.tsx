@@ -1,13 +1,7 @@
-
+import { DBAdminPage } from './pages/DBAdminPage';
 
 function App() {
-
-
-  return (
-    <>
-      
-    </>
-  )
+  return <DBAdminPage />;
 }
 
-export default App
+export default App;
