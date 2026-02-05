@@ -67,7 +67,7 @@ export interface CellEdit {
   tableName: string;
   rowIndex: number;      // 0-indexed row position in current page
   columnName: string;    // Column name being edited
-  rowId: Record<string, any>;  // Primary key values to identify the row
+  rowId: any;            // Primary key value to identify the row (number or string)
   oldValue: any;         // Previous value
   newValue: any;         // New value
   timestamp: Date;       // When the edit was made
@@ -78,7 +78,7 @@ export interface CellEdit {
  */
 export interface UpdateCellRequest {
   tableName: string;
-  rowId: Record<string, any>;  // Primary key(s) to identify the row
+  rowId: any;            // Primary key value to identify the row (number or string)
   columnName: string;
   value: any;
 }
@@ -117,7 +117,7 @@ export interface GetTableDataRequest {
 export interface BatchUpdateRequest {
   tableName: string;
   updates: Array<{
-    rowId: Record<string, any>;
+    rowId: any;          // Primary key value to identify the row (number or string)
     columnName: string;
     value: any;
   }>;
@@ -130,8 +130,9 @@ export interface BatchUpdateResponse {
   success: boolean;
   successCount: number;
   failureCount: number;
+  message?: string;
   errors?: Array<{
-    rowId: Record<string, any>;
+    rowId: any;
     columnName: string;
     error: string;
   }>;
